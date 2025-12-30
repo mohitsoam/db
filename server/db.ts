@@ -1,9 +1,15 @@
 import "dotenv/config";
 import Database from "better-sqlite3";
 import { drizzle } from "drizzle-orm/better-sqlite3";
+import { join, dirname } from "path";
+import { fileURLToPath } from "url";
 import * as schema from "../schema";
 
-const databaseURL = process.env.DATABASE_URL || "../db.db";
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+// Resolve database path relative to the root directory (parent of server/)
+const databaseURL = process.env.DATABASE_URL || join(__dirname, "..", "db.db");
 
 const sqlite = new Database(databaseURL);
 sqlite.pragma("journal_mode = WAL");

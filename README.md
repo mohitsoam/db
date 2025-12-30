@@ -27,6 +27,12 @@ cd server
 npm install
 ```
 
+The setup script will automatically run after installation to create mock modules for `@karakeep/shared`. If you need to run it manually:
+
+```bash
+npm run setup
+```
+
 ### 2. Install Frontend Dependencies
 
 ```bash
@@ -46,9 +52,16 @@ export DATABASE_URL=./path/to/your/db.db
 
 #### Start the Backend Server
 
-In the `server` directory:
+From the **root** directory:
 
 ```bash
+npm run server:dev
+```
+
+Or from the `server` directory (requires dependencies in root node_modules):
+
+```bash
+cd server
 npm run dev
 ```
 

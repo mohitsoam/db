@@ -1,5 +1,4 @@
 import type { AdapterAccount } from "@auth/core/adapters";
-import { createId } from "@paralleldrive/cuid2";
 import { relations } from "drizzle-orm";
 import {
   AnySQLiteColumn,
@@ -11,8 +10,14 @@ import {
   text,
   unique,
 } from "drizzle-orm/sqlite-core";
+import { randomUUID } from "crypto";
 
 import { BookmarkTypes } from "@karakeep/shared/types/bookmarks";
+
+// Simple ID generator using crypto.randomUUID (built into Node.js)
+function createId(): string {
+  return randomUUID();
+}
 
 function createdAtField() {
   return integer("createdAt", { mode: "timestamp" })
