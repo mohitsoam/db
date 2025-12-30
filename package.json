@@ -13,7 +13,8 @@
     "format": "prettier . --cache --ignore-path ../../.prettierignore --check",
     "format:fix": "prettier . --cache --write --ignore-path ../../.prettierignore",
     "lint": "oxlint .",
-    "lint:fix": "oxlint . --fix"
+    "lint:fix": "oxlint . --fix",
+    "server:dev": "node run-server.mjs"
   },
   "dependencies": {
     "@auth/core": "^0.27.0",
